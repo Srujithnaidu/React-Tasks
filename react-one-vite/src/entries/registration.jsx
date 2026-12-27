@@ -1,5 +1,6 @@
-import RegistrationForm from '../Tasks/RegistrationForm/RegistrationForm'
+import { createRoot } from 'react-dom/client';
+import RegistrationForm from '../Tasks/RegistrationForm/RegistrationForm';
 
-export default function RegistrationEntry() {
-  return <RegistrationForm />
-}
+createRoot(document.getElementById('root')).render(
+  <RegistrationForm />
+);
