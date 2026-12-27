@@ -1,4 +1,8 @@
-import React from 'react'
+<<<<<<< HEAD
+//import React from 'react'
+=======
+// import React from 'react'
+>>>>>>> 2ef75d5 (Update React tasks and fix FoodieHub components)
 // import ReactDOM from 'react-dom/client'
 import "./Navbar.css";
 
