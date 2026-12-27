@@ -33,6 +33,7 @@ jobs:
         with:
           node-version: 20
 
+      # Dynamic Greeting Dashboard
       - name: Install dependencies
         working-directory: dynamic-greeting-dashboard
         run: npm install
@@ -48,6 +49,23 @@ jobs:
           mkdir -p site/dynamic-greeting-dashboard
           cp -r dynamic-greeting-dashboard/build/. site/dynamic-greeting-dashboard/
 
+      # FoodieHub UI
+      - name: Install FoodieHub dependencies
+        working-directory: foodiehub-ui
+        run: npm install
+
+      - name: Build FoodieHub application
+        working-directory: foodiehub-ui
+        run: npm run build
+        env:
+          PUBLIC_URL: /React-Tasks/foodiehub-ui
+
+      - name: Prepare FoodieHub deployment files
+        run: |
+          mkdir -p site/foodiehub-ui
+          cp -r foodiehub-ui/build/. site/foodiehub-ui/
+
+      # Deploy both applications
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
