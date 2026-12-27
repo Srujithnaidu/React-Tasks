@@ -65,6 +65,20 @@ jobs:
           mkdir -p site/foodiehub-ui
           cp -r foodiehub-ui/build/. site/foodiehub-ui/
 
+      # React Vite Application
+      - name: Install Vite dependencies
+        working-directory: react-one-vite
+        run: npm install
+
+      - name: Build Vite application
+        working-directory: react-one-vite
+        run: npm run build
+
+      - name: Prepare Vite deployment files
+        run: |
+          mkdir -p site/react-one-vite
+          cp -r react-one-vite/dist/. site/react-one-vite/
+
       # Deploy both applications
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
