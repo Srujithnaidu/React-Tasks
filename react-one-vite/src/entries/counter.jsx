@@ -1,10 +1,6 @@
-import Counter from '../Tasks/CounterApplication/Counter'
-import '../Tasks/CounterApplication/counter.css'
+import CounterComponent from '../Tasks/CounterApplication/Counter';
+import '../Tasks/CounterApplication/counter.css';
 
-export default function Counter() {
-  return (
-    <div>
-        <Counter />
-    </div>
-  )
+export default function CounterEntry() {
+  return <CounterComponent />;
 }
