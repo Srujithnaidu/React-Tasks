@@ -34,17 +34,17 @@ jobs:
           node-version: 20
 
       # Dynamic Greeting Dashboard
-      - name: Install dependencies
+      - name: Install Dynamic Greeting dependencies
         working-directory: dynamic-greeting-dashboard
         run: npm install
 
-      - name: Build React application
+      - name: Build Dynamic Greeting
         working-directory: dynamic-greeting-dashboard
         run: npm run build
         env:
           PUBLIC_URL: /React-Tasks/dynamic-greeting-dashboard
 
-      - name: Prepare deployment files
+      - name: Prepare Dynamic Greeting
         run: |
           mkdir -p site/dynamic-greeting-dashboard
           cp -r dynamic-greeting-dashboard/build/. site/dynamic-greeting-dashboard/
@@ -54,18 +54,18 @@ jobs:
         working-directory: foodiehub-ui
         run: npm install
 
-      - name: Build FoodieHub application
+      - name: Build FoodieHub
         working-directory: foodiehub-ui
         run: npm run build
         env:
           PUBLIC_URL: /React-Tasks/foodiehub-ui
 
-      - name: Prepare FoodieHub deployment files
+      - name: Prepare FoodieHub
         run: |
           mkdir -p site/foodiehub-ui
           cp -r foodiehub-ui/build/. site/foodiehub-ui/
 
-      # React Vite Application
+      # React Vite - Four separate tasks
       - name: Install Vite dependencies
         working-directory: react-one-vite
         run: npm install
@@ -76,10 +76,9 @@ jobs:
 
       - name: Prepare Vite deployment files
         run: |
-          mkdir -p site/react-one-vite
-          cp -r react-one-vite/dist/. site/react-one-vite/
+          cp -r react-one-vite/dist/. site/
 
-      # Deploy both applications
+      # Deploy
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
