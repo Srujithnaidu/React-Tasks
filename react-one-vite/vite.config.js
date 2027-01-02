@@ -12,6 +12,7 @@ export default defineConfig({
         instapost: resolve(process.cwd(), 'instapost/index.html'),
         movies: resolve(process.cwd(), 'movies/index.html'),
         registration: resolve(process.cwd(), 'registration/index.html'),
+        pokemon:resolve(process.cwd(),'pokemon/index.html')
       },
     },
   },
