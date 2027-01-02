@@ -233,3 +233,13 @@ body {
         font-size: 10px;
     }
 }
+
+@media (max-width: 370px) {
+    .pokemon-list {
+        grid-template-columns: 1fr;
+    }
+
+    .pokemon-card {
+        height: 270px;
+    }
+}
